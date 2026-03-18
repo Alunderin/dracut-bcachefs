@@ -35,7 +35,11 @@ install() {
     inst_hook mount 90 "$moddir/mount.sh"
 
     inst_binary "$(command -v bcachefs)" /sbin/bcachefs
-    ln -sf bcachefs /sbin/mount.bcachefs # probably not nessesary, but better safe than sorry
+    ln -sf bcachefs /sbin/mount.bcachefs
+
+    # Workaround for 'bcachefs unlock -k session' not working
+    # otherwise we would have to unlock the filesystem twice
+    inst_binary "$(command -v keyctl)" /sbin/keyctl
     
     if dracut_module_included "systemd"; then
         inst_rules "$moddir/80-bcachefs.rules"
