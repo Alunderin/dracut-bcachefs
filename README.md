@@ -1,5 +1,5 @@
 This module allows mounting an encrypted bcachefs subvolume as `/`.
-This *should* work with both the in-tree kernel module (<6.17) and out-of-tree DKMS module (>=6.16).
+This *should* work with both the in-tree kernel module (<6.18) and out-of-tree DKMS module (>=6.16).
 
 Based on [dracut-bcachefs by Colin Gillespie](https://github.com/breavyn/dracut-bcachefs)
 and [dracut-hook-bcachefs by Christopher Snowhill](https://github.com/kode54/dracut-hook-bcachefs).
